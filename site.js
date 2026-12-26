@@ -1,5 +1,7 @@
-// Unity Portugal — loja com carrinho (encomendas pelo Instagram)
+// Unity Portugal — loja com carrinho e encomenda no próprio site (Google Forms)
 (function () {
+  // Impede que a loja seja mostrada dentro de outro site (clickjacking)
+  if (window.top !== window.self && /(^|\.)unityportugal\.github\.io$/.test(location.hostname)) { try { window.top.location = window.location.href; } catch (_) { document.documentElement.hidden = true; } }
   const CHAVE = 'unity-carrinho';
   const ENVIO_MINIMO = 30;
 
@@ -27,20 +29,6 @@
   function abrir() { painel.classList.add('aberto'); painel.setAttribute('aria-hidden', 'false'); fundo.hidden = false; document.body.classList.add('sem-scroll'); painel.querySelector('.fechar').focus(); }
   function fechar() { painel.classList.remove('aberto', 'a-preencher', 'concluida'); const r = painel.querySelector('[data-resumo]'); if (r) { r.hidden = false; painel.querySelector('[data-dados]').hidden = true; } desenhar(); painel.setAttribute('aria-hidden', 'true'); fundo.hidden = true; document.body.classList.remove('sem-scroll'); }
 
-  function mensagem(itens) {
-    const linhas = itens.map(i => `• ${i.nome} · tamanho ${i.tamanho} · ${i.qtd} × ${euros(i.preco)}`);
-    const total = itens.reduce((s, i) => s + i.preco * i.qtd, 0);
-    return [
-      'Olá Unity Portugal! Quero encomendar:',
-      ...linhas,
-      '',
-      `Total: ${euros(total)}` + (total >= ENVIO_MINIMO ? ' (envio grátis em Portugal continental)' : ''),
-      '',
-      'Nome:',
-      'Morada:',
-      'Pagamento (MB WAY, transferência ou Revolut):'
-    ].join('\n');
-  }
 
   function desenhar() {
     const itens = ler();
@@ -51,11 +39,13 @@
     lista.innerHTML = '';
     itens.forEach((i, k) => {
       const li = document.createElement('li');
-      li.innerHTML = `<img src="${i.img}" alt="">
-        <div class="item-info"><b>${i.nome}</b><span>Tamanho ${i.tamanho}</span>
-          <div class="qtd"><button type="button" data-menos aria-label="Menos uma">−</button><output>${i.qtd}</output><button type="button" data-mais aria-label="Mais uma">+</button></div>
+      const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const img = /^[\w-]+\.webp$/.test(i.img) ? i.img : '';
+      li.innerHTML = `<img src="${esc(img)}" alt="">
+        <div class="item-info"><b>${esc(i.nome)}</b><span>Tamanho ${esc(i.tamanho)}</span>
+          <div class="qtd"><button type="button" data-menos aria-label="Menos uma">−</button><output>${Number(i.qtd) || 0}</output><button type="button" data-mais aria-label="Mais uma">+</button></div>
         </div>
-        <div class="item-fim"><span>${euros(i.preco * i.qtd)}</span><button type="button" data-tirar>Remover</button></div>`;
+        <div class="item-fim"><span>${euros(Number(i.preco) * Number(i.qtd) || 0)}</span><button type="button" data-tirar>Remover</button></div>`;
       li.querySelector('[data-menos]').onclick = () => mudar(k, -1);
       li.querySelector('[data-mais]').onclick = () => mudar(k, 1);
       li.querySelector('[data-tirar]').onclick = () => mudar(k, -i.qtd);
@@ -114,6 +104,9 @@
       if (falta.length) { erroCk.textContent = 'Preenche todos os campos.'; form.querySelector(`[name="${falta[0]}"]`).focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) { erroCk.textContent = 'Confirma o teu email.'; form.email.focus(); return; }
       if ((f.telefone.match(/\d/g) || []).length < 9) { erroCk.textContent = 'Confirma o teu número de telefone.'; form.telefone.focus(); return; }
+      const cp = f.cp.trim().replace(/^(\d{4})\s?(\d{3})$/, '$1-$2');
+      if (!/^\d{4}-\d{3}$/.test(cp)) { erroCk.textContent = 'Escreve o código postal no formato 0000-000.'; form.cp.focus(); return; }
+      f.cp = cp; form.cp.value = cp;
       if (!f.pagamento) { erroCk.textContent = 'Escolhe a forma de pagamento.'; return; }
       erroCk.textContent = '';
       const itens = ler();

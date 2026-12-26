@@ -2,17 +2,18 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; connect-src 'self' https://docs.google.com https://cloud.umami.is https://api-gateway.umami.dev; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Summer Club Preta — Unity Portugal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<title>T-shirt preta Summer Club · Meet me after sunset | Unity</title>
+<link rel="preload" href="fonts/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
-<meta name="description" content="A versão preta da Summer Club: “meet me after sunset — made for golden hours” e o sol estampados a branco nas costas.">
+<meta name="description" content="T-shirt preta com “meet me after sunset — made for golden hours” e o sol estampados a branco nas costas. Edição limitada da Unity Portugal, esgotada.">
 <meta property="og:type" content="product">
 <meta property="og:url" content="https://unityportugal.github.io/unityportugal/summerclubpreta.html">
-<meta property="og:title" content="Summer Club Preta — Unity Portugal">
-<meta property="og:description" content="A versão preta da Summer Club: “meet me after sunset — made for golden hours” e o sol estampados a branco nas costas.">
+<meta property="og:title" content="T-shirt preta Summer Club · Meet me after sunset | Unity">
+<meta property="og:description" content="T-shirt preta com “meet me after sunset — made for golden hours” e o sol estampados a branco nas costas. Edição limitada da Unity Portugal, esgotada.">
 <meta property="og:image" content="https://unityportugal.github.io/unityportugal/sunset-preta.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -23,7 +24,7 @@
  "@context": "https://schema.org",
  "@type": "Product",
  "name": "Summer Club Collection · Preta",
- "description": "A versão preta da Summer Club: “meet me after sunset — made for golden hours” e o sol estampados a branco nas costas.",
+ "description": "T-shirt preta com “meet me after sunset — made for golden hours” e o sol estampados a branco nas costas. Edição limitada da Unity Portugal, esgotada.",
  "image": [
   "https://unityportugal.github.io/unityportugal/sunset-preta.jpg"
  ],
@@ -41,12 +42,12 @@
 <header>
   <nav aria-label="Loja"><a href="./#loja">Loja</a><a class="so-pc" href="./#club">The Unity Club</a></nav>
   <a class="logo" href="./" aria-label="Unity Portugal, início"><svg viewBox="110 138 535 480" aria-hidden="true"><path d="M373 160 L624.5 508.5 L578.5 597.5 L177 597.5 L128 510 Z" fill="none" stroke="#111110" stroke-width="22" stroke-linejoin="miter"/><path d="M191 571 L159 510 L229 412 C290 408 335 398 352 386 C366 376 366 362 356 355 C380 346 430 350 466 368 L505 387 L595 509 L562 571 Z" fill="#111110"/></svg></a>
-  <nav aria-label="Conta"><a class="so-pc" href="#contactos">Contactos</a><button class="abrir-carrinho" type="button" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M5 8h14l-1 12H6L5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Carrinho</span><b data-contagem>0</b></button></nav>
+  <nav aria-label="Conta"><a class="so-pc" href="#contactos">Contactos</a><button class="abrir-carrinho" type="button" aria-label="Carrinho"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M5 8h14l-1 12H6L5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Carrinho</span><b data-contagem>0</b></button></nav>
 </header>
 <main class="wrap">
   <nav class="migalhas rotulo" aria-label="Caminho"><a href="./#loja">Loja</a><span>/</span><span>Summer Club Preta</span></nav>
   <div class="produto" data-id="summerclubpreta" data-nome="Summer Club Collection · Preta" data-preco="" data-img="sunset-preta.webp" data-esgotado="true">
-    <div class="galeria"><figure><img src="sunset-preta.webp" alt="Summer Club Collection · Preta, foto 1 de 1"></figure></div>
+    <div class="galeria"><figure><img src="sunset-preta.webp" srcset="sunset-preta-480.webp 480w, sunset-preta-640.webp 640w, sunset-preta-828.webp 828w, sunset-preta.webp 1086w" sizes="(max-width: 860px) 88vw, 55vw" fetchpriority="high" alt="Costas da t-shirt preta Summer Club, com meet me after sunset estampado a branco"></figure></div>
     <div class="info">
       <span class="rotulo" style="color:var(--grey)">T-shirt preta · edição limitada</span>
       <h1>Summer Club Collection · Preta</h1>
@@ -63,31 +64,31 @@
   </div>
 </main>
 <section class="secao wrap" style="border-top:1px solid var(--hair)">
-  <div class="cabeca"><h2>Também vais gostar</h2></div>
+  <div class="cabeca"><h2>Outras peças</h2></div>
   <div class="grelha tres"><a class="peca" href="notcupid.html">
-        <div class="foto"><span class="etiqueta escura">Última unidade</span><img src="notcupid-card.webp" alt="Not Today, Cupid · Hoodie" loading="lazy"><span class="comprar">Comprar</span></div>
+        <div class="foto"><span class="etiqueta escura">Última unidade</span><img decoding="async" src="notcupid-real-costas.webp" srcset="notcupid-real-costas-480.webp 480w, notcupid-real-costas-640.webp 640w, notcupid-real-costas-828.webp 828w, notcupid-real-costas.webp 1080w" sizes="(max-width: 860px) 50vw, 32vw" alt="Costas da hoodie Not Today, Cupid: querubim sobre uma nuvem com a frase Even angels lose aim sometimes" loading="lazy"><span class="comprar">Comprar</span></div>
         <div class="peca-info"><h3>Not Today, Cupid · Hoodie</h3><p>54,90€</p></div>
       </a><a class="peca" href="bestkiss.html">
-        <div class="foto"><span class="etiqueta">Últimas unidades</span><img src="bestkiss-miami-noite.webp" alt="Best Kiss Collection" loading="lazy"><img src="bestkiss-produto-45.webp" alt="" aria-hidden="true" loading="lazy"><span class="comprar">Comprar</span></div>
+        <div class="foto"><span class="etiqueta">Últimas unidades</span><img decoding="async" src="bestkiss-miami-noite.webp" srcset="bestkiss-miami-noite-480.webp 480w, bestkiss-miami-noite-640.webp 640w, bestkiss-miami-noite-828.webp 828w, bestkiss-miami-noite.webp 1066w" sizes="(max-width: 860px) 50vw, 32vw" alt="Homem na rua à noite com a t-shirt castanha Best Kiss, com estampado nas costas" loading="lazy"><img decoding="async" src="bestkiss-produto-45.webp" srcset="bestkiss-produto-45-480.webp 480w, bestkiss-produto-45-640.webp 640w, bestkiss-produto-45.webp 900w" sizes="(max-width: 860px) 50vw, 32vw" alt="" aria-hidden="true" loading="lazy"><span class="comprar">Comprar</span></div>
         <div class="peca-info"><h3>Best Kiss</h3><p>44,90€</p></div>
       </a><a class="peca" href="10years.html">
-        <div class="foto"><span class="etiqueta">Últimas unidades</span><img src="10years-produto-estendal.webp" alt="10 Years Exclusive" loading="lazy"><img src="10years-frente-mulher.webp" alt="" aria-hidden="true" loading="lazy"><span class="comprar">Comprar</span></div>
+        <div class="foto"><span class="etiqueta">Últimas unidades</span><img decoding="async" src="10years-produto-estendal.webp" srcset="10years-produto-estendal-480.webp 480w, 10years-produto-estendal-640.webp 640w, 10years-produto-estendal-828.webp 828w, 10years-produto-estendal.webp 1066w" sizes="(max-width: 860px) 50vw, 32vw" alt="T-shirt branca Unity Portugal Exclusive Member pendurada num estendal junto ao rio" loading="lazy"><img decoding="async" src="10years-frente-mulher.webp" srcset="10years-frente-mulher-480.webp 480w, 10years-frente-mulher-640.webp 640w, 10years-frente-mulher-828.webp 828w, 10years-frente-mulher.webp 1200w" sizes="(max-width: 860px) 50vw, 32vw" alt="" aria-hidden="true" loading="lazy"><span class="comprar">Comprar</span></div>
         <div class="peca-info"><h3>10 Years Exclusive</h3><p>50,00€</p></div>
       </a></div>
 </section>
 <footer class="wrap" id="contactos">
   <div class="rodape">
     <div><a class="logo" href="./" aria-label="Unity Portugal, início"><svg viewBox="110 138 535 480" aria-hidden="true"><path d="M373 160 L624.5 508.5 L578.5 597.5 L177 597.5 L128 510 Z" fill="none" stroke="#111110" stroke-width="22" stroke-linejoin="miter"/><path d="M191 571 L159 510 L229 412 C290 408 335 398 352 386 C366 376 366 362 356 355 C380 346 430 350 466 368 L505 387 L595 509 L562 571 Z" fill="#111110"/></svg></a><p class="lema">More than a clothing brand.<br>Unity is a way of life.</p></div>
-    <div><h4 class="rotulo">Loja</h4><ul><li><a href="notcupid.html">Not Today, Cupid · Hoodie</a></li><li><a href="bestkiss.html">Best Kiss</a></li><li><a href="10years.html">10 Years Exclusive</a></li><li><a href="summerclub.html">Summer Club Branca</a></li><li><a href="cupid.html">Not Today, Cupid · T-shirt</a></li><li><a href="summerclubpreta.html">Summer Club Preta</a></li></ul></div>
-    <div><h4 class="rotulo">Ajuda</h4><ul><li><a href="https://www.instagram.com/unityportugal" target="_blank" rel="noopener">Instagram @unityportugal</a></li><li>unityoficial@gmail.com</li><li>Pagamento: MB WAY, transferência ou Revolut</li><li>Envios grátis em Portugal continental (a partir de 30€)</li></ul></div>
-    <div><h4 class="rotulo">Próximo drop</h4><p class="rodape-texto">Os drops esgotam depressa. Segue-nos no Instagram para saberes primeiro.</p><a class="ligacao" href="https://www.instagram.com/unityportugal" target="_blank" rel="noopener">Seguir @unityportugal</a></div>
+    <div><h2 class="rotulo">Loja</h2><ul><li><a href="notcupid.html">Not Today, Cupid · Hoodie</a></li><li><a href="bestkiss.html">Best Kiss</a></li><li><a href="10years.html">10 Years Exclusive</a></li><li><a href="summerclub.html">Summer Club Branca</a></li><li><a href="cupid.html">Not Today, Cupid · T-shirt</a></li><li><a href="summerclubpreta.html">Summer Club Preta</a></li></ul></div>
+    <div><h2 class="rotulo">Ajuda</h2><ul><li><a href="https://www.instagram.com/unityportugal" target="_blank" rel="noopener">Instagram @unityportugal</a></li><li>unityoficial@gmail.com</li><li>Pagamento: MB WAY, transferência ou Revolut</li><li>Envios grátis em Portugal continental (a partir de 30€)</li></ul></div>
+    <div><h2 class="rotulo">Próximo drop</h2><p class="rodape-texto">A Summer Club esgotou em três drops. O próximo é anunciado primeiro no Instagram.</p><a class="ligacao" href="https://www.instagram.com/unityportugal" target="_blank" rel="noopener">Seguir @unityportugal</a></div>
   </div>
   <div class="copy"><span>© <span data-ano>2026</span> Unity Portugal</span><a href="https://www.tiktok.com/@unityportugal" target="_blank" rel="noopener">TikTok</a></div>
 </footer>
 
 <div class="carrinho-fundo" data-fechar hidden></div>
 <aside class="carrinho" id="carrinho" aria-label="Carrinho" aria-hidden="true">
-  <div class="carrinho-topo"><h2>Carrinho</h2><button type="button" class="fechar" data-fechar aria-label="Fechar carrinho">✕</button></div>
+  <div class="carrinho-topo"><h2>Carrinho</h2><button type="button" class="fechar" data-fechar aria-label="Fechar carrinho"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button></div>
   <div class="carrinho-envio"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M5 8h14l-1 12H6L5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Envio grátis para Portugal continental em encomendas a partir de 30€.</span></div>
   <ul class="carrinho-lista" data-lista></ul>
   <div class="carrinho-vazio" data-vazio>
@@ -131,7 +132,7 @@
     <h3>Obrigado, <span data-ok-nome></span>!</h3>
     <p>A tua encomenda de <b data-ok-total></b> ficou registada. Vamos enviar-te por email o resumo e os dados para pagares por <span data-ok-pagamento></span>.</p>
     <p class="carrinho-nota">Alguma dúvida? Fala connosco no <a href="https://www.instagram.com/unityportugal" target="_blank" rel="noopener">Instagram</a>.</p>
-    <a class="botao" href="./#loja" data-fechar-link>Continuar a ver a loja</a>
+    <a class="botao" href="./#loja" data-fechar-link>Voltar à loja</a>
   </div>
 </aside>
 <script src="site.js"></script>
