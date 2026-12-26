@@ -184,3 +184,6 @@
 
   desenhar();
 })();
+
+// Ano do rodapé sempre atual
+document.querySelectorAll("[data-ano]").forEach(e => { e.textContent = new Date().getFullYear(); });
